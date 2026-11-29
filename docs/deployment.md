@@ -105,18 +105,26 @@ Har bir servis konteyneriga faqat **o‘z bazasining** paroli tushadi.
 urinadi va havolani chiqaradi. CI’ning `codespace` job’i aynan shu devcontainer’ni yig‘ib, ichida
 smoke testni ishlatadi. Namoyish qadamlari: [demo.md](demo.md).
 
-## Docker’siz (lokal ishlab chiqish)
+## Docker’siz lokal namoyish
 
 ```sh
-make test                 # 39 ta test: SQLite + xotiradagi shina, tashqi kutubxonasiz
-make run-auth             # :8004
-make run-order            # :8001
-make run-courier          # :8002
-make run-tracking         # :8003
+make run-local                 # http://localhost:8000/
+make run-local PORT=8081       # 8000-port band bo‘lsa
+make test                     # SQLite bilan unit va HTTP integratsion testlar
 ```
 
-Diqqat: Docker’siz har bir servis o‘z jarayonida xotiradagi shinadan foydalanadi, shuning uchun
-hodisalar boshqa servisga **yetib bormaydi**. To‘liq ssenariy uchun `docker compose` ishlating.
+Lokal namoyishda to‘rtta servisning API va biznes kodi bitta Python jarayonida ishlaydi.
+Servislarning alohida SQLite fayllari `.crystal-local/` papkasida saqlanadi. Umumiy
+xotiradagi shina kuryer va kuzatuv servislariga hodisalarni yetkazadi. Server faqat
+`127.0.0.1` da tinglaydi. Brauzer orqali tekshirish uchun `admin` / `admin_dev_password`
+hisobidan foydalaning.
+
+`python3 scripts/run_local.py --data-dir <papka>` bilan boshqa lokal ma’lumotlar papkasini
+tanlash mumkin. Docker Compose muhiti PostgreSQL, RabbitMQ, nginx va tarmoq izolyatsiyasini
+tekshirish uchun ishlatiladi.
+
+`make run-auth`, `make run-order`, `make run-courier` va `make run-tracking` alohida
+servislarni ishga tushiradi. Har bir jarayon o‘z xotira shinasiga ega.
 
 ## Loglar
 

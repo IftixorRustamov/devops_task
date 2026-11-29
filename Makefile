@@ -1,13 +1,16 @@
 PORT ?= 8000
 SERVICES = auth order courier tracking
 
-.PHONY: help test docker-test up down logs ps smoke resilience clean config $(addprefix run-,$(SERVICES))
+.PHONY: help test run-local docker-test up down logs ps smoke resilience clean config $(addprefix run-,$(SERVICES))
 
 help: ## Buyruqlar ro‘yxati
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-13s %s\n", $$1, $$2}'
 
 test: ## Unit va integratsion testlar (Docker’siz, SQLite + xotiradagi shina)
 	python3 -m unittest discover -s tests -v
+
+run-local: ## Brauzer demosi (Docker’siz, localhost)
+	python3 scripts/run_local.py --port $(PORT)
 
 docker-test: ## Testlarni Docker ichida ishlatish
 	docker build --target test --tag crystal-logistics:test .

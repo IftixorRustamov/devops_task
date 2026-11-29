@@ -7,7 +7,7 @@ kuzatadigan tizim. **Mikroservis arxitekturasi**: to‘rtta mustaqil servis, har
 PostgreSQL bazasi**, ular o‘rtasida RabbitMQ hodisalari, bitta API gateway va **JWT bilan
 rollarga asoslangan kirish**.
 
-> **Docker’siz ko‘rsatish:** GitHub → **Code → Codespaces → Create codespace on main**.
+> **GitHub Codespaces orqali namoyish:** GitHub → **Code → Codespaces → Create codespace on main**.
 > Stack o‘zi ko‘tariladi va brauzerda namoyish sahifasi ochiladi. Batafsil: [docs/demo.md](docs/demo.md).
 
 ```
@@ -28,6 +28,19 @@ rollarga asoslangan kirish**.
 | `gateway` | Yagona kirish, token tekshiruvi, marshrutlash, rate limit, namoyish sahifasi | — |
 
 ## Tez ishga tushirish
+
+Lokal brauzer namoyishi uchun Python 3.9+ yetarli:
+
+```sh
+make run-local
+```
+
+[localhost:8000](http://localhost:8000/) ni oching. Lokal admin hisobi `admin` /
+`admin_dev_password`. **Foydalanuvchilar** bo‘limida operator va kuryer namoyish hisoblarini
+qo‘shish mumkin. Lokal namoyishda to‘rtta servisning kodi, alohida SQLite bazalari va umumiy
+xotiradagi hodisalar shinasi ishlaydi. To‘xtatish uchun **Ctrl+C** tugmalarini bosing.
+
+### Docker bilan to‘liq muhit
 
 Talab: Docker 24+ va Docker Compose v2.24+, ~1.5 GB bo‘sh RAM.
 
@@ -90,10 +103,10 @@ services/
   tracking/tracking_service/
   requirements.txt         psycopg, pika (faqat konteynerda)
 gateway/nginx.conf         marshrutlash va token tekshiruvi
-gateway/demo/index.html    namoyish sahifasi
+gateway/demo/              interfeys, uslublar, grafiklar va rasmlar
 .devcontainer/             GitHub Codespaces sozlamasi
-tests/                     unit + 3 servisli integratsion testlar
-scripts/                   smoke_test.sh, resilience_test.sh
+tests/                     unit va 4 servisli integratsion testlar
+scripts/                   run_local.py, smoke_test.sh, resilience_test.sh
 Dockerfile                 deps → test → runtime (SERVICE build argumenti)
 compose.yaml               10 konteyner, 7 tarmoq, 5 volume
 ```

@@ -39,13 +39,12 @@ Senior product manager nigohi bilan: kim foydalanadi, qayerda qiynaladi va nima 
 
 **Buyurtma yaratish.** Uchta majburiy maydon: qabul qiluvchi, telefon, manzil. Telefon har qanday
 yozuvda qabul qilinadi («90 123 45 67», «+998 90 123-45-67») va `+998901234567` ko‘rinishiga
-keltiriladi; noto‘g‘ri bo‘lsa — aniq xato. Forma «Yangi buyurtma» tugmasi bilan ochiladi va
-ro‘yxatni to‘sib turmaydi.
+keltiriladi; noto‘g‘ri bo‘lsa — aniq xato. «Yangi buyurtma» tugmasi formani yon oynada ochadi.
 
 **Buyurtmalar ro‘yxati.** Qidiruv (kod, ism, telefon, manzil) va holat filtrlari, har birida son:
 «Yangi 2», «Yo‘lda 1». Sahifalab yuklash («Yana ko‘rsatish»).
 
-**Buyurtma kartasi.** Qabul qiluvchi, bosiladigan telefon, manzil, kuryer, marshrut va bitta keyingi
+**Buyurtma tafsilotlari.** Qabul qiluvchi, bosiladigan telefon, manzil, kuryer, marshrut va bitta keyingi
 qadam. «Bekor qilish» — faqat «Yangi» va «Omborda» holatida (yo‘lga chiqqan posilka kuryerda),
 sabab so‘raladi va tasdiqlanadi. Havola tugmasi mijoz uchun kuzatuv havolasini nusxalaydi.
 
@@ -64,10 +63,10 @@ Yangi endpointlar: `GET /api/v1/orders?q=&status=&limit=&offset=`, `POST /api/v1
 
 | Ko‘rsatkich | Qayerdan | Maqsad |
 | --- | --- | --- |
-| Yetkazilganlar ulushi | Dashboard: «Yetkazilgan %» | O‘sadi |
-| Yaratilishdan topshirishgacha o‘rtacha vaqt | Dashboard: «O‘rtacha yetkazish» | Kamayadi |
-| Eng sekin bosqich | Dashboard: «Bosqich vaqti» | Aniqlanadi va tuzatiladi |
-| Bekor qilinganlar ulushi | Dashboard: «Holatlar» → Bekor | Sabablari tahlil qilinadi |
+| Yetkazilganlar ulushi | Umumiy ko‘rinish: «Yetkazilgan ulushi» | O‘sadi |
+| Yaratilishdan topshirishgacha o‘rtacha vaqt | Umumiy ko‘rinish: «O‘rtacha yetkazish» | Kamayadi |
+| Eng sekin bosqich | Umumiy ko‘rinish: «Bosqich davomiyligi» | Aniqlanadi va tuzatiladi |
+| Bekor qilinganlar ulushi | Umumiy ko‘rinish: «Buyurtma holatlari» → Bekor | Sabablari tahlil qilinadi |
 | «Posilkam qayerda?» qo‘ng‘iroqlari | Operator hisobi | Havola tufayli kamayadi |
 
 ## Keyingi bosqich (roadmap)

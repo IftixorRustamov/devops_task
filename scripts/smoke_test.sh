@@ -16,7 +16,8 @@ call() {
   local args=(-sS -w '\n%{http_code}' -X "$method")
   [[ -n "$TOKEN" ]] && args+=(-H "Authorization: Bearer $TOKEN")
   [[ -n "$body" ]] && args+=(-H 'Content-Type: application/json' --data "$body")
-  response=$(curl "${args[@]}" "${EXTRA_HEADERS[@]}" "$BASE_URL$path")
+  if [[ -n "${EXTRA_HEADERS[0]:-}" ]]; then args+=("${EXTRA_HEADERS[@]}"); fi
+  response=$(curl "${args[@]}" "$BASE_URL$path")
   status="${response##*$'\n'}"
   BODY="${response%$'\n'*}"
   if [[ "$status" != "$expected" ]]; then
