@@ -53,7 +53,7 @@ json() { python3 -c "import json,sys; d=json.load(sys.stdin); print($1)"; }
 
 # 4. Loyiha
 ENCODED=${PROJECT_PATH//\//%2F}
-if PROJECT_ID=$(api "$GITLAB_URL/api/v4/projects/$ENCODED" 2>/dev/null | json 'd["id"]'); then
+if PROJECT_ID=$(api "$GITLAB_URL/api/v4/projects/$ENCODED" 2>/dev/null | json 'd["id"]' 2>/dev/null); then
   echo "Loyiha bor: $PROJECT_PATH (id $PROJECT_ID)"
 else
   PROJECT_ID=$(api -X POST "$GITLAB_URL/api/v4/projects" \
