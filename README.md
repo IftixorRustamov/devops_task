@@ -43,6 +43,9 @@ open http://localhost:8000                # namoyish sahifasi (admin / admin_dev
 RabbitMQ paneli: <http://localhost:15672>. To‘xtatish: `docker compose down` (ma’lumotlar
 saqlanadi). Hammasini o‘chirish: `docker compose down --volumes`. `make help` — barcha qisqa buyruqlar.
 
+**Lokal GitLab CI/CD:** `./gitlab/setup.sh` GitLab CE va runner’ni ko‘taradi, `.gitlab-ci.yml`
+testlar → to‘liq stack testi → `main`dan `localhost:8000` ga deploy. Batafsil: [docs/gitlab.md](docs/gitlab.md).
+
 ## API qisqacha
 
 Token olish: `POST /api/v1/auth/login {"username","password"}` → `access_token`; keyin har bir
