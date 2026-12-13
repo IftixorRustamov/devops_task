@@ -121,3 +121,7 @@ stack’ni ko‘tarib smoke va resilience testlarini ishlatadi.
 - [API](docs/api.md) — endpointlar, misollar, xatolar
 - [Docker va deploy](docs/deployment.md) — konteynerlar, tarmoqlar, sozlamalar, backup, nosozliklar
 - [Qarorlar](docs/decisions.md) · [Jamoa kelishuvi](docs/team-charter.md) · [Kirish huquqlari](docs/access.md) · [Stand-up](docs/meetings.md)
+
+## Litsenziya
+
+[MIT](LICENSE) — ochiq manba. Kodni erkin ishlatish, o‘zgartirish va tarqatish mumkin.
